@@ -1,0 +1,47 @@
+version 3
+run RetransmitDemo-0-20251019-09:52:23-13348
+attr configname RetransmitDemo
+attr datetime 20251019-09:52:23
+attr datetimef 20251019-095223
+attr experiment RetransmitDemo
+attr inifile simulations/omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network rdtproj.SimpleNet
+attr processid 13348
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config extends General
+config **.rt.lossProb 0.4
+config **.s.timeout 1s
+config **.s.numPackets 4
+config network rdtproj.SimpleNet
+config sim-time-limit 20s
+config **.s.numPackets 12
+config **.s.payloadBytes 1200
+config **.s.timeout 1s
+config **.rt.lossProb 0.2
+
+par SimpleNet.s typename "\"rdtproj.RdtSender\""
+par SimpleNet.s address 1
+par SimpleNet.s peerAddr 2
+par SimpleNet.s numPackets 8
+par SimpleNet.s payloadBytes 800
+par SimpleNet.s timeout 1s
+attr unit s
+scalar SimpleNet.s txData 9
+scalar SimpleNet.s rxAck 8
+scalar SimpleNet.s retransmissions 1
+par SimpleNet.r typename "\"rdtproj.RdtReceiver\""
+par SimpleNet.r address 2
+scalar SimpleNet.r delivered 8
+par SimpleNet.rt typename "\"rdtproj.Router\""
+par SimpleNet.rt routes "\"1:0,2:1\""
+par SimpleNet.rt lossProb 0.1
+par SimpleNet typename "\"rdtproj.SimpleNet\""
+
